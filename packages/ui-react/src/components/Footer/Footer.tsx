@@ -105,11 +105,6 @@ const Footer: React.FC<Props> = () => {
                 </Link>
               </li>
               <li>
-                <Link target="_blank" href="/p/BYkbUKPm/free-clips">
-                  Free Clips
-                </Link>
-              </li>
-              <li>
                 <Link target="_blank" href="/pricing">
                   Pricing
                 </Link>

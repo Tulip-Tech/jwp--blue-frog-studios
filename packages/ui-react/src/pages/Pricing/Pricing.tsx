@@ -18,6 +18,7 @@ import styles from './Pricing.module.scss';
 export const getCurrencySign = (offerCurrency: string): string => {
   switch (offerCurrency.trim().toUpperCase()) {
     case 'USD':
+    case 'AUD':
       return '$';
     case 'EUR':
       return '€';
@@ -94,12 +95,15 @@ const PricingComponent = () => {
             </ul>
 
             <div className={styles.priceContainer}>
-              <span className={styles.price}>
-                <span className={styles.price}></span>
-                {monthlySubscription?.offerCurrency || ''} {getCurrencySign(monthlySubscription?.offerCurrency || '')}
-                {monthlySubscription?.customerPriceInclTax || '0.00'}
-              </span>
-              <span className={styles.period}>/{monthlySubscription?.period || 'month'}</span>
+              {monthlySubscription && (
+                <>
+                  <span className={styles.price}>
+                    {monthlySubscription.offerCurrency} {getCurrencySign(monthlySubscription.offerCurrency)}
+                    {monthlySubscription.customerPriceInclTax}
+                  </span>
+                  <span className={styles.period}>/{monthlySubscription.period}</span>
+                </>
+              )}
             </div>
 
             <Link className={selectedPlan === 'monthly' ? styles.monthlyButton : styles.annualButton} to={`${pathname}/?u=create-account`}>
@@ -128,11 +132,15 @@ const PricingComponent = () => {
               </li>
             </ul>
             <div className={styles.priceContainer}>
-              <span className={styles.price}>
-                {annualSubscription?.offerCurrency || ''} {getCurrencySign(annualSubscription?.offerCurrency || '')}
-                {annualSubscription?.customerPriceInclTax || '0.00'}
-              </span>
-              <span className={styles.period}>/{annualSubscription?.period || 'year'}</span>
+              {annualSubscription && (
+                <>
+                  <span className={styles.price}>
+                    {annualSubscription.offerCurrency} {getCurrencySign(annualSubscription.offerCurrency)}
+                    {annualSubscription.customerPriceInclTax}
+                  </span>
+                  <span className={styles.period}>/{annualSubscription.period}</span>
+                </>
+              )}
             </div>
             <Link className={selectedPlan === 'annual' ? styles.monthlyButton : styles.annualButton} to={`${pathname}/?u=create-account`}>
               Get Started

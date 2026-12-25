@@ -10,6 +10,7 @@ import type { Config } from '../../types/config';
 import type { CalculateIntegrationType } from '../../types/calculate-integration-type';
 import { DETERMINE_INTEGRATION_TYPE } from '../modules/types';
 import { useConfigStore } from '../stores/ConfigStore';
+import { withIntegrationFallback } from '../utils/integrationFallback';
 import { logDebug } from '../logger';
 
 import WatchHistoryController from './WatchHistoryController';
@@ -57,7 +58,7 @@ export default class AppController {
     config = await this.configService.validateConfig(config);
     config = merge({}, defaultConfig, config);
 
-    return config;
+    return withIntegrationFallback(config);
   };
 
   initializeApp = async (url: string, language: string, refreshEntitlements?: () => Promise<void>) => {
