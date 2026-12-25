@@ -45,8 +45,14 @@ Keep in mind, if the playerLicenseKey ini setting is provided, it will be used e
 ### inplayerClientId and inplayerAssetId
 
 The InPlayer client ID and asset ID to use when the JWP dashboard doesn't return them for the `defaultConfigSource` app config.
-Values set in the dashboard go first, then these settings, then the IDs built into the app (`packages/common/src/utils/integrationFallback.ts`).
-Set both when you switch to another InPlayer account. These settings always use the InPlayer production environment.
+Values set in the dashboard always go first. These settings use the InPlayer production environment.
+
+> Note: The app has no built-in IDs. If they are missing from both the dashboard and this file, users can't sign in and no prices are shown.
+
+### inplayerPackageIds
+
+The IDs of the InPlayer subscription packages, separated by commas (i.e. `inplayerPackageIds=123,456`).
+The app uses them to find the subscription of a customer. If a package ID is missing here, customers with that package can still watch, but their account page shows granted access without a price or a way to cancel.
 
 ### additionalAllowedConfigSources[]
 

@@ -7,4 +7,5 @@ export type Settings = {
   apiAccessBridgeUrl?: string;
   inplayerClientId?: string;
   inplayerAssetId?: string;
+  inplayerPackageIds?: string;
 };

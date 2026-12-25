@@ -12,6 +12,8 @@ import type {
   UpdateCardDetails,
   UpdateSubscription,
 } from '../../../../types/subscription';
+import { useConfigStore } from '../../../stores/ConfigStore';
+import { getPackageIds } from '../../../utils/integrationFallback';
 import SubscriptionService from '../SubscriptionService';
 import AccountService from '../AccountService';
 
@@ -193,7 +195,7 @@ export default class JWPSubscriptionService extends SubscriptionService {
           },
         );
 
-        const packagesAndAssets = [assetId, 2081297, 2081292, 46326];
+        const packagesAndAssets = [assetId, ...getPackageIds(useConfigStore.getState().settings)];
         const activeSubscription = data.collection.find(
           (subscription: SubscriptionDetails) => subscription?.item_id && packagesAndAssets.indexOf(subscription.item_id) > -1,
         );
