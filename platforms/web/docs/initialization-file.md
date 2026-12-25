@@ -42,6 +42,12 @@ If you link directly to your JWP cloud player using the [APP_PLAYER_ID](build-fr
 This value can alternatively be provided at compile time via the [APP_PLAYER_LICENSE_KEY](build-from-source.md#APP_PLAYER_LICENSE_KEY) environment variable if you are doing your own builds and want to further obfuscate the key.
 Keep in mind, if the playerLicenseKey ini setting is provided, it will be used even if the [APP_PLAYER_LICENSE_KEY](build-from-source.md#app_player_license_key) environment variable is set.
 
+### inplayerClientId and inplayerAssetId
+
+The InPlayer client ID and asset ID to use when the JWP dashboard doesn't return them for the `defaultConfigSource` app config.
+Values set in the dashboard go first, then these settings, then the IDs built into the app (`packages/common/src/utils/integrationFallback.ts`).
+Set both when you switch to another InPlayer account. These settings always use the InPlayer production environment.
+
 ### additionalAllowedConfigSources[]
 
 An array of 8-character IDs (entered 1 per line) for app configs in your JWP account (or url paths) that can be used with the [`app-config=<config source>` query param](web-configuration.md#switching-between-app-configs).

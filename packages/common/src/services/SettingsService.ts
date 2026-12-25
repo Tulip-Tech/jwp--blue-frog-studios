@@ -75,7 +75,9 @@ export default class SettingsService {
   };
 
   initialize = async () => {
-    const settings = await fetch('/.webapp.ini')
+    // always revalidate, otherwise browsers can keep using an old copy after the file is edited on the server
+    // (the cast is needed because the Node.js fetch types don't include `cache`)
+    const settings = await fetch('/.webapp.ini', { cache: 'no-cache' } as RequestInit)
       .then((result) => result.text())
       .then((iniString) => ini.parse(iniString) as Settings)
       .catch((error) => {

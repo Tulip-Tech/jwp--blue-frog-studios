@@ -1,4 +1,5 @@
 import type { Config, JWP } from '../../types/config';
+import type { Settings } from '../../types/settings';
 
 /**
  * InPlayer (JWP) integration values per app config id.
@@ -16,13 +17,37 @@ const JWP_INTEGRATION_FALLBACKS: Record<string, Required<JWP>> = {
 };
 
 /**
+ * The IDs from the .ini file go before the built-in ones, but only for the default app config of that .ini file.
+ */
+const getFallback = (config: Config, settings?: Settings): JWP | undefined => {
+  const builtIn: JWP | undefined = JWP_INTEGRATION_FALLBACKS[config.id || ''];
+
+  if (!settings || config.id !== settings.defaultConfigSource) return builtIn;
+
+  // the ini parser returns `true` for a key without a value
+  const iniClientId = typeof settings.inplayerClientId === 'string' ? settings.inplayerClientId : '';
+  const iniAssetId = parseInt(String(settings.inplayerAssetId), 10);
+  const clientId = iniClientId || builtIn?.clientId;
+
+  if (!clientId) return undefined;
+
+  return {
+    clientId,
+    // the built-in asset ID only exists in the built-in InPlayer account
+    assetId: iniAssetId || (clientId === builtIn?.clientId ? builtIn.assetId : null),
+    useSandbox: false,
+  };
+};
+
+/**
  * Fill in the JWP integration values that are missing from the app config. Values set in the dashboard always win.
  */
-export const withIntegrationFallback = (config: Config): Config => {
-  const fallback = JWP_INTEGRATION_FALLBACKS[config.id || ''];
+export const withIntegrationFallback = (config: Config, settings?: Settings): Config => {
+  const fallback = getFallback(config, settings);
   const jwp = config.integrations?.jwp;
 
-  if (!fallback) return config;
+  // only one integration can be active at a time
+  if (!fallback || config.integrations?.cleeng?.id) return config;
 
   // the dashboard points to a different InPlayer account, so our asset ID doesn't apply
   if (jwp?.clientId && jwp.clientId !== fallback.clientId) return config;

@@ -7,6 +7,7 @@ import ConfigService from '../services/ConfigService';
 import { container, getModule } from '../modules/container';
 import StorageService from '../services/StorageService';
 import type { Config } from '../../types/config';
+import type { Settings } from '../../types/settings';
 import type { CalculateIntegrationType } from '../../types/calculate-integration-type';
 import { DETERMINE_INTEGRATION_TYPE } from '../modules/types';
 import { useConfigStore } from '../stores/ConfigStore';
@@ -34,7 +35,7 @@ export default class AppController {
     this.storageService = storageService;
   }
 
-  loadAndValidateConfig = async (configSource: string | undefined) => {
+  loadAndValidateConfig = async (configSource: string | undefined, settings?: Settings) => {
     const configLocation = this.configService.formatSourceLocation(configSource);
     const defaultConfig = this.configService.getDefaultConfig();
 
@@ -58,7 +59,7 @@ export default class AppController {
     config = await this.configService.validateConfig(config);
     config = merge({}, defaultConfig, config);
 
-    return withIntegrationFallback(config);
+    return withIntegrationFallback(config, settings);
   };
 
   initializeApp = async (url: string, language: string, refreshEntitlements?: () => Promise<void>) => {
@@ -66,7 +67,7 @@ export default class AppController {
 
     const settings = await this.settingsService.initialize();
     const configSource = await this.settingsService.getConfigSource(settings, url);
-    const config = await this.loadAndValidateConfig(configSource);
+    const config = await this.loadAndValidateConfig(configSource, settings);
     const integrationType = this.calculateIntegrationType(config);
 
     // update the config store

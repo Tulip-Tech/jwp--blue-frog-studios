@@ -5,4 +5,6 @@ export type Settings = {
   additionalAllowedConfigSources?: string[];
   UNSAFE_allowAnyConfigSource?: boolean;
   apiAccessBridgeUrl?: string;
+  inplayerClientId?: string;
+  inplayerAssetId?: string;
 };
